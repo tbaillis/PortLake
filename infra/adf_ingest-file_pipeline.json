@@ -1,0 +1,44 @@
+{
+  "name": "ingest-file",
+  "properties": {
+    "description": "Ingest uploaded file from Data Lake and process metadata.",
+    "parameters": {
+      "fileName": { "type": "String" },
+      "originalName": { "type": "String" },
+      "uploader": { "type": "String" },
+      "description": { "type": "String" },
+      "tags": { "type": "String" },
+      "uploadDate": { "type": "String" }
+    },
+    "activities": [
+      {
+        "name": "LogMetadata",
+        "type": "WebActivity",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "7.00:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "url": "https://webhook.site/your-webhook-url", // Replace with your endpoint
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "fileName": "@pipeline().parameters.fileName",
+            "originalName": "@pipeline().parameters.originalName",
+            "uploader": "@pipeline().parameters.uploader",
+            "description": "@pipeline().parameters.description",
+            "tags": "@pipeline().parameters.tags",
+            "uploadDate": "@pipeline().parameters.uploadDate"
+          }
+        }
+      }
+      // Add more activities here (e.g., copy, transform, etc.)
+    ]
+  }
+}
